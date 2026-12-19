@@ -1,0 +1,194 @@
+[
+  {
+    "sku": "SKU-001",
+    "name": "Sample B",
+    "quantity": 9,
+    "reorder_level": 6,
+    "role": "owner",
+    "record_id": "REC-001"
+  },
+  {
+    "sku": "SKU-002",
+    "name": "Sample B",
+    "quantity": 4,
+    "reorder_level": 10,
+    "role": "owner",
+    "record_id": "REC-002"
+  },
+  {
+    "sku": "SKU-003",
+    "name": "Sample C",
+    "quantity": 8,
+    "reorder_level": 10,
+    "role": "requester",
+    "record_id": "REC-003"
+  },
+  {
+    "sku": "SKU-004",
+    "name": "Sample C",
+    "quantity": 9,
+    "reorder_level": 6,
+    "role": "requester",
+    "record_id": "REC-004"
+  },
+  {
+    "sku": "SKU-005",
+    "name": "Sample A",
+    "quantity": 11,
+    "reorder_level": 10,
+    "role": "agent",
+    "record_id": "REC-005"
+  },
+  {
+    "sku": "SKU-006",
+    "name": "Sample C",
+    "quantity": 8,
+    "reorder_level": 9,
+    "role": "agent",
+    "record_id": "REC-006"
+  },
+  {
+    "sku": "SKU-007",
+    "name": "Sample C",
+    "quantity": 1,
+    "reorder_level": 10,
+    "role": "agent",
+    "record_id": "REC-007"
+  },
+  {
+    "sku": "SKU-008",
+    "name": "Sample B",
+    "quantity": 8,
+    "reorder_level": 9,
+    "role": "owner",
+    "record_id": "REC-008"
+  },
+  {
+    "sku": "SKU-001",
+    "name": "Sample A",
+    "quantity": 12,
+    "reorder_level": 6,
+    "role": "agent",
+    "record_id": "REC-009"
+  },
+  {
+    "sku": "SKU-002",
+    "name": "Sample A",
+    "quantity": 10,
+    "reorder_level": 9,
+    "role": "agent",
+    "record_id": "REC-010"
+  },
+  {
+    "sku": "SKU-003",
+    "name": "Sample A",
+    "quantity": 10,
+    "reorder_level": 4,
+    "role": "agent",
+    "record_id": "REC-011"
+  },
+  {
+    "sku": "SKU-004",
+    "name": "Sample C",
+    "quantity": 4,
+    "reorder_level": 10,
+    "role": "requester",
+    "record_id": "REC-012"
+  },
+  {
+    "sku": "SKU-005",
+    "name": "Sample A",
+    "quantity": 5,
+    "reorder_level": 7,
+    "role": "agent",
+    "record_id": "REC-013"
+  },
+  {
+    "sku": "SKU-006",
+    "name": "Sample B",
+    "quantity": 11,
+    "reorder_level": 6,
+    "role": "requester",
+    "record_id": "REC-014"
+  },
+  {
+    "sku": "SKU-007",
+    "name": "Sample A",
+    "quantity": 10,
+    "reorder_level": 8,
+    "role": "requester",
+    "record_id": "REC-015"
+  },
+  {
+    "sku": "SKU-008",
+    "name": "Sample B",
+    "quantity": 12,
+    "reorder_level": 10,
+    "role": "agent",
+    "record_id": "REC-016"
+  },
+  {
+    "sku": "SKU-001",
+    "name": "Sample A",
+    "quantity": 3,
+    "reorder_level": 9,
+    "role": "requester",
+    "record_id": "REC-017"
+  },
+  {
+    "sku": "SKU-002",
+    "name": "Sample C",
+    "quantity": 1,
+    "reorder_level": 4,
+    "role": "owner",
+    "record_id": "REC-018"
+  },
+  {
+    "sku": "SKU-003",
+    "name": "Sample C",
+    "quantity": 11,
+    "reorder_level": 3,
+    "role": "agent",
+    "record_id": "REC-019"
+  },
+  {
+    "sku": "SKU-004",
+    "name": "Sample B",
+    "quantity": 6,
+    "reorder_level": 7,
+    "role": "owner",
+    "record_id": "REC-020"
+  },
+  {
+    "sku": "SKU-005",
+    "name": "Sample A",
+    "quantity": 7,
+    "reorder_level": 8,
+    "role": "requester",
+    "record_id": "REC-021"
+  },
+  {
+    "sku": "SKU-006",
+    "name": "Sample A",
+    "quantity": 7,
+    "reorder_level": 3,
+    "role": "agent",
+    "record_id": "REC-022"
+  },
+  {
+    "sku": "SKU-007",
+    "name": "Sample B",
+    "quantity": 5,
+    "reorder_level": 3,
+    "role": "requester",
+    "record_id": "REC-023"
+  },
+  {
+    "sku": "SKU-008",
+    "name": "Sample A",
+    "quantity": 4,
+    "reorder_level": 8,
+    "role": "owner",
+    "record_id": "REC-024"
+  }
+]

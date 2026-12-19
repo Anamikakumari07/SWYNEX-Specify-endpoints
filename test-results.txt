@@ -1,0 +1,6 @@
+T01 NORMAL INPUT — GET /api/inventory: expected 200 and 24 records; observed 200 and 24 records — PASS
+T02 MISSING INPUT — POST {}: expected 400 Bad Request; observed 400 (Missing required field(s): sku, name, quantity, reorder_level, role) — PASS
+T03 CONSTRAINT VIOLATION — quantity -1: expected 400 Bad Request; observed 400 (quantity must be a non-negative integer) — PASS
+T04 CREATE — valid POST: expected 201 Created; observed 201 with REC-025 — PASS
+T05 UPDATE — PATCH quantity: expected 200 and quantity 7; observed 200 and quantity 7 — PASS
+RESULT: 5/5 tests passed.

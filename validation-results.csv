@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,GET /api/inventory returns HTTP 200 with 24 records,HTTP 200; count=24; response contained 24 records,PASS,evidence/test-results.txt — T01
+T02,Missing or empty input,POST /api/inventory with {} returns HTTP 400,HTTP 400; missing required fields were reported,PASS,evidence/test-results.txt — T02
+T03,Constraint violation,POST with quantity=-1 returns HTTP 400,HTTP 400; quantity must be a non-negative integer,PASS,evidence/test-results.txt — T03
+T04,Valid create (additional),POST valid record returns HTTP 201 and generated record_id,HTTP 201; record_id=REC-025,PASS,evidence/test-results.txt — T04
+T05,Valid partial update (additional),PATCH existing record quantity returns HTTP 200 and updated value,HTTP 200; quantity=7,PASS,evidence/test-results.txt — T05
