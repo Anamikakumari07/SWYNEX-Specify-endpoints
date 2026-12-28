@@ -4,27 +4,27 @@
 **Base URL:** `http://localhost:3000/api`  
 **Data:** Supplied fictional practice dataset (24 records)
 
-## Data model
+## 1. Data Model
 
-| Field | Type | Required on POST | Validation / meaning |
-|---|---|---:|---|
-| `record_id` | string | No (server-generated) | Unique identifier added for API operations; not part of supplied source fields and cannot be changed. |
-| `sku` | string | Yes | Synthetic identifier; preserve as text (e.g. `SKU-001`). Not assumed unique because supplied data repeats SKUs. |
+| Field | Type | Required on POST | Validation / Meaning |
+|---|---|---|---|
+| `record_id` | string | No | Server-generated unique identifier. Cannot be changed by clients. |
+| `sku` | string | Yes | Synthetic identifier. Preserved as text. Not assumed unique. |
 | `name` | string | Yes | Non-empty fictional item name. |
-| `quantity` | integer | Yes | Non-negative quantity; unit is not specified in supplied files. |
-| `reorder_level` | integer | Yes | Non-negative reorder threshold; unit is not specified in supplied files. |
-| `role` | string | Yes | Non-empty role value. Supplied examples include `owner`, `requester`, and `agent`; no authorization behavior is defined by this task. |
+| `quantity` | integer | Yes | Non-negative quantity. Unit is not specified. |
+| `reorder_level` | integer | Yes | Non-negative reorder threshold. Unit is not specified. |
+| `role` | string | Yes | Non-empty role value. No authorization behavior is defined. |
 
-## Endpoints
+## 2. API Endpoints
 
-| Method | Route | Purpose | Success response | Error responses |
+| Method | Route | Purpose | Success Response | Error Responses |
 |---|---|---|---|---|
-| GET | `/inventory` | Return all inventory records. | `200 OK` — JSON array and count. | `500 Internal Server Error` — unexpected server failure. |
-| GET | `/inventory/{record_id}` | Return one record by its generated record ID. | `200 OK` — JSON record. | `404 Not Found` — record ID does not exist. |
-| POST | `/inventory` | Create a record. Server generates `record_id`. | `201 Created` — created record. | `400 Bad Request` — malformed JSON, missing/invalid fields. |
-| PATCH | `/inventory/{record_id}` | Partially update one existing record. Only supplied fields are changed. | `200 OK` — updated record. | `400 Bad Request` — empty patch, unknown field, or invalid value; `404 Not Found` — record ID does not exist. |
+| GET | `/inventory` | Return all inventory records. | `200 OK` — object containing count and data. | `404 Not Found` — invalid route. |
+| GET | `/inventory/{record_id}` | Return one record. | `200 OK` — JSON record. | `404 Not Found` — record not found. |
+| POST | `/inventory` | Create a new record. | `201 Created` — created record. | `400 Bad Request` — malformed JSON or invalid fields. |
+| PATCH | `/inventory/{record_id}` | Partially update an existing record. | `200 OK` — updated record. | `400 Bad Request` — invalid update; `404 Not Found` — record not found. |
 
-## Request examples
+## 3. Request Examples
 
 ### POST `/api/inventory`
 
@@ -41,12 +41,25 @@
 ### PATCH `/api/inventory/REC-001`
 
 ```json
-{ "quantity": 7 }
+{
+  "quantity": 7
+}
 ```
 
-## Response examples
+## 4. Response Examples
 
-`201 Created`:
+### GET `/api/inventory` — 200 OK
+
+```json
+{
+  "count": 24,
+  "data": []
+}
+```
+
+The `data` array contains the inventory records.
+
+### POST — 201 Created
 
 ```json
 {
@@ -59,28 +72,66 @@
 }
 ```
 
-`400 Bad Request`:
+### PATCH — 200 OK
+
+Returns the updated inventory record.
+
+### 400 Bad Request
 
 ```json
-{ "error": "quantity must be a non-negative integer" }
+{
+  "error": "quantity must be a non-negative integer"
+}
 ```
 
-## Assumptions and decisions
+### 404 Not Found
 
-1. The source contains 24 rows and five fields: `sku`, `name`, `quantity`, `reorder_level`, `role`.
-2. The same SKU appears in multiple rows. Therefore SKU is not treated as a unique key. A separate `record_id` is generated for each row so individual records can be fetched and patched without changing source values.
-3. The data dictionary says SKU is a synthetic identifier and must be preserved as text. No unit is specified for either numeric field, so no unit is invented.
-4. For API input validation, `sku`, `name`, and `role` must be non-empty strings; `quantity` and `reorder_level` must be non-negative integers. These are documented implementation assumptions, not explicit constraints in the supplied dictionary.
-5. Role values are treated as descriptive strings. The task does not define role-based permissions or access control.
-6. POST permits repeated SKUs because the supplied data demonstrates repeated SKU values and does not specify uniqueness.
-7. Data is held in memory for this simulation. Restarting the server reloads the original 24-record JSON file; changes made during a run are not persisted.
-8. Only GET, POST, and PATCH are implemented because these are the methods requested in the brief. No DELETE route is included.
+```json
+{
+  "error": "Inventory record not found"
+}
+```
 
-## Original-to-output workflow
+## 5. Validation Rules
 
-- `data/practice-data-original.csv`: unchanged supplied CSV.
-- `data/mock-input-original.json`: unchanged supplied JSON.
-- `data/working-output.json`: same 24 records and original five fields, with an additional generated `record_id` for API addressing.
-- `src/server.js`: local simulated API.
-- `tests/run-tests.js`: repeatable HTTP validation tests.
-- `evidence/test-results.txt`: observed test output from running the tests.
+- Request body must be a JSON object.
+- POST requires all five editable fields.
+- `sku`, `name`, and `role` must be non-empty strings.
+- `quantity` and `reorder_level` must be non-negative integers.
+- PATCH must contain at least one editable field.
+- Unknown or read-only fields are rejected.
+- Duplicate SKUs are allowed.
+
+## 6. Assumptions and Decisions
+
+1. The supplied dataset contains 24 records and five original fields.
+2. SKU values may repeat, so a separate `record_id` is generated for each record.
+3. SKU is preserved as text.
+4. No unit is invented for quantity or reorder level.
+5. Validation rules are implementation assumptions for this simulation.
+6. Role is treated as descriptive text, not as an authorization mechanism.
+7. Data is stored in memory. Changes are lost when the server stops.
+8. Restarting the server reloads the initial JSON data.
+9. Only GET, POST, and PATCH methods are implemented.
+
+## 7. Original-to-Output Workflow
+
+All project files are stored in the repository root folder.
+
+- `practice-data-original.csv` — supplied original CSV.
+- `mock-input-original.json` — supplied original JSON.
+- `data-dictionary.csv` — supplied data dictionary.
+- `working-output.json` — working data with generated record IDs.
+- `server.js` — local simulated API.
+- `run-tests.js` — HTTP validation tests.
+- `test-results.txt` — observed test output.
+- `validation-results.csv` — validation evidence.
+- `validation-template-original.csv` — original validation template.
+
+## 8. Limitations
+
+- This is a local simulation, not a production API.
+- No database or permanent storage is used.
+- No authentication or authorization is implemented.
+- No DELETE endpoint is included.
+- No production deployment is included.
