@@ -1,46 +1,97 @@
 # SWYNEX Backend Internship — Task 1
 
-## Specify endpoints: Simulated Inventory API
+## Specify Endpoints: Simulated Inventory API
 
-This project defines and demonstrates GET, POST and PATCH endpoints using only the supplied fictional practice inputs. It is a local simulation, not a production service.
+This project defines and demonstrates GET, POST and PATCH endpoints using the supplied fictional inventory practice data.
+
+This is a local API simulation, not a production service.
 
 ## Requirements
 
-- Node.js 18 or newer (uses built-in Node modules; no npm packages required).
-- Windows, macOS or Linux terminal.
+- Node.js 18 or newer.
+- Windows, macOS or Linux.
+- No external npm packages are required.
 
-## Run
+## Project Files
 
-1. Open a terminal in this project folder.
-2. Start the API:
-   ```bash
-   node src/server.js
-   ```
-3. In a second terminal, run validation:
-   ```bash
-   node tests/run-tests.js
-   ```
-4. Open `http://localhost:3000/api/inventory` in a browser to see the initial records.
+- `server.js` — Main API server.
+- `API-CONTRACT.md` — API routes, request/response formats and status codes.
+- `working-output.json` — Working inventory data used by the API.
+- `practice-data-original.csv` — Original practice dataset.
+- `mock-input-original.json` — Original mock input.
+- `data-dictionary.csv` — Field descriptions.
+- `run-tests.js` — API validation test script.
+- `test-results.txt` — Test result evidence.
+- `validation-results.csv` — Expected and observed validation results.
+- `validation-template-original.csv` — Original validation template.
+- `VALIDATION-NOTES.md` — Validation notes.
+- `task-brief.pdf` — Original task instructions.
+- `learning-guide.pdf` — Learning guide.
+- `submission-checklist.pdf` — Submission checklist.
 
-The server listens on port 3000. Set a different port with the `PORT` environment variable if needed.
+## How to Run
 
-## Deliverables
+### Step 1: Start the API
 
-- `docs/API-CONTRACT.md` — routes, request/response behavior, status codes, data model, assumptions and limitations.
-- `data/practice-data-original.csv`, `data/mock-input-original.json`, `data/data-dictionary.csv` — supplied inputs copied unchanged.
-- `data/working-output.json` — working copy with generated record IDs; original fields and values are preserved.
-- `tests/run-tests.js` — runnable HTTP validation tests.
-- `evidence/test-results.txt` — observed output from a test run.
-- `data/validation-results.csv` — completed validation template with expected and observed outcomes.
+Open a terminal in the project folder and run:
 
-## Validation summary
+```bash
+node server.js
+```
 
-The tests cover a normal GET request, missing required input, a negative quantity constraint violation, successful POST, and successful PATCH. Expected and observed results are recorded in `data/validation-results.csv` and the terminal log in `evidence/test-results.txt`.
+The API will run at:
 
-## Assumptions and limitations
+```text
+http://localhost:3000
+```
 
-See the **Assumptions and decisions** section in `docs/API-CONTRACT.md`. In particular, SKU is not unique in the supplied dataset, so generated `record_id` values are used to address individual rows. The API uses in-memory data; changes are lost when the process stops. No authentication, authorization, database, or production deployment is included because the brief asks for endpoint specification in a simulated case.
+### Step 2: Access the Inventory API
+
+Open this URL in your browser:
+
+```text
+http://localhost:3000/api/inventory
+```
+
+### Step 3: Run Validation Tests
+
+Open a second terminal in the project folder and run:
+
+```bash
+node run-tests.js
+```
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/inventory` | Get all inventory records |
+| GET | `/api/inventory/:id` | Get one inventory record |
+| POST | `/api/inventory` | Create a new inventory record |
+| PATCH | `/api/inventory/:id` | Update an existing record |
+
+## Validation
+
+The validation process covers:
+
+- Normal GET request.
+- Missing required fields.
+- Negative quantity validation.
+- Successful POST request.
+- Successful PATCH request.
+
+Expected and observed results are documented in `validation-results.csv` and `test-results.txt`.
+
+## Assumptions and Limitations
+
+- The supplied inventory data is used as the starting dataset.
+- Generated `record_id` values identify individual records because SKU values may repeat.
+- The API stores changes in memory.
+- Changes are lost when the server stops.
+- No database, authentication, authorization or production deployment is included.
 
 ## Safety
 
-All supplied records are fictional practice data. Do not add passwords, API keys, personal information, or real customer/student records.
+Only fictional practice data is used.
+
+Do not add passwords, API keys, personal information or real customer/student records.
