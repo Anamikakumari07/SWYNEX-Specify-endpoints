@@ -1,8 +1,19 @@
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const path = require('node:path');
-const base = 'http://127.0.0.1:3000';
-const server = spawn(process.execPath, [path.join(__dirname, '..', 'src', 'server.js')], { stdio: 'ignore' });
+const net = require('node:net');
+let base;
+let server;
+async function getFreePort() {
+  return await new Promise((resolve, reject) => {
+    const probe = net.createServer();
+    probe.once('error', reject);
+    probe.listen(0, '127.0.0.1', () => {
+      const port = probe.address().port;
+      probe.close(err => err ? reject(err) : resolve(port));
+    });
+  });
+}
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function request(method, route, body) {
   const options = { method, headers: { 'Content-Type': 'application/json' } };
@@ -12,6 +23,9 @@ async function request(method, route, body) {
 }
 (async () => {
   try {
+    const port = await getFreePort();
+    base = `http://127.0.0.1:${port}`;
+    server = spawn(process.execPath, [path.join(__dirname, '..', 'src', 'server.js')], { stdio: 'ignore', env: { ...process.env, PORT: String(port) } });
     let ready = false;
     for (let i = 0; i < 30; i++) {
       try { await fetch(base + '/api/inventory'); ready = true; break; } catch { await wait(200); }
@@ -44,6 +58,6 @@ async function request(method, route, body) {
     console.error('TEST FAILURE:', err.message);
     process.exitCode = 1;
   } finally {
-    server.kill();
+    if (server) server.kill();
   }
 })();
